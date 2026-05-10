@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sulaiman | DevOps Engineer & Cloud Professional</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+
+<style>
+:root{
+  --navy:#0a1628;
+  --navy2:#0f2040;
+  --navy3:#142850;
+  --gold:#c9a84c;
+  --gold2:#e8c66a;
+  --white:#ffffff;
+  --offwhite:#f8f6f0;
+  --gray:#8899aa;
+  --gray2:#4a5568;
+  --border:rgba(201,168,76,0.2);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:var(--navy);
+  color:var(--white);
+  font-family:'IBM Plex Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+.top-bar{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(10,22,40,0.96);
+  border-bottom:1px solid var(--border);
+}
+
+.top-bar-inner{
+  max-width:1200px;
+  margin:auto;
+  padding:18px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo-mark{
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  font-weight:900;
+  color:var(--gold2);
+}
+
+.nav-links{
+  display:flex;
+  gap:14px;
+}
+
+.nav-links a{
+  color:var(--gray);
+  text-decoration:none;
+  font-size:14px;
+}
+
+.nav-links a:hover{
+  color:var(--gold2);
+}
+
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+}
+
+.hero-photo{
+  background:linear-gradient(160deg,var(--navy3),var(--navy2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px;
+}
+
+.hero-photo-frame{
+  width:320px;
+  height:380px;
+  border:2px solid rgba(201,168,76,0.4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  border-radius:8px;
+}
+
+.photo-placeholder{
+  font-size:90px;
+}
+
+.photo-label{
+  margin-top:14px;
+  color:var(--gold2);
+  font-family:'IBM Plex Mono',monospace;
+  letter-spacing:2px;
+}
+
+.hero-content{
+  background:var(--offwhite);
+  color:var(--navy);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:60px;
+}
+
+.hero-eyebrow{
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:3px;
+  margin-bottom:18px;
+  font-family:'IBM Plex Mono',monospace;
+}
+
+.hero-name{
+  font-family:'Playfair Display',serif;
+  font-size:60px;
+  line-height:1.1;
+  margin-bottom:12px;
+}
+
+.hero-title{
+  font-size:18px;
+  color:var(--gold);
+  margin-bottom:24px;
+  font-weight:600;
+}
+
+.hero-bio{
+  line-height:1.8;
+  color:var(--gray2);
+  max-width:520px;
+  margin-bottom:30px;
+}
+
+.hero-cta{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:24px;
+}
+
+.btn-primary,
+.btn-outline{
+  padding:14px 24px;
+  border-radius:6px;
+  text-decoration:none;
+  font-size:14px;
+  transition:0.3s;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--navy);
+  font-weight:700;
+}
+
+.btn-outline{
+  border:1px solid var(--navy);
+  color:var(--navy);
+}
+
+.btn-primary:hover,
+.btn-outline:hover{
+  transform:translateY(-3px);
+}
+
+.hero-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.htag{
+  background:rgba(10,22,40,0.08);
+  border:1px solid rgba(10,22,40,0.15);
+  padding:6px 12px;
+  border-radius:4px;
+  font-size:11px;
+  font-family:'IBM Plex Mono',monospace;
+}
+
+.section{
+  padding:90px 24px;
+}
+
+.section-inner{
+  max-width:1200px;
+  margin:auto;
+}
+
+.section-label{
+  color:var(--gold2);
+  font-size:12px;
+  letter-spacing:4px;
+  margin-bottom:12px;
+  font-family:'IBM Plex Mono',monospace;
+}
+
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:42px;
+  margin-bottom:18px;
+}
+
+.section-sub{
+  color:var(--gray);
+  max-width:700px;
+  line-height:1.8;
+}
+
+.expertise-grid{
+  margin-top:50px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.expertise-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:32px;
+  transition:0.3s;
+}
+
+.expertise-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--gold2);
+}
+
+.exp-icon{
+  font-size:42px;
+  margin-bottom:18px;
+}
+
+.exp-title{
+  font-size:22px;
+  margin-bottom:10px;
+  font-family:'Playfair Display',serif;
+}
+
+.exp-desc{
+  color:var(--gray);
+  line-height:1.7;
+  font-size:14px;
+}
+
+.footer{
+  background:linear-gradient(135deg,var(--navy3),var(--navy));
+  text-align:center;
+  padding:90px 24px;
+}
+
+.footer h2{
+  font-family:'Playfair Display',serif;
+  font-size:42px;
+  margin-bottom:16px;
+}
+
+.footer p{
+  color:var(--gray);
+  margin-bottom:30px;
+}
+
+@media(max-width:900px){
+  .hero{
+    grid-template-columns:1fr;
+  }
+
+  .hero-content{
+    padding:40px 24px;
+  }
+
+  .hero-name{
+    font-size:42px;
+  }
+
+  .expertise-grid{
+    grid-template-columns:1fr;
+  }
+
+  .nav-links{
+    display:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="top-bar">
+  <div class="top-bar-inner">
+
+    <div class="logo-mark">Sulaiman</div>
+
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+  </div>
+</header>
+
+<section class="hero" id="home">
+
+  <div class="hero-photo">
+    <div class="hero-photo-frame">
+      <div class="photo-placeholder">👨‍💻</div>
+      <div class="photo-label">DEVOPS ENGINEER</div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+
+    <div class="hero-eyebrow">
+      CLOUD • DEVOPS • AUTOMATION
+    </div>
+
+    <h1 class="hero-name">
+      Shaik Sulaiman
+    </h1>
+
+    <div class="hero-title">
+      DevOps Engineer & Cloud Professional
+    </div>
+
+    <p class="hero-bio">
+      Passionate DevOps and Cloud enthusiast with hands-on experience in Linux, Docker, Networking, Shell Scripting, Monitoring Tools, and Automation. Focused on building scalable and reliable infrastructure solutions.
+    </p>
+
+    <div class="hero-cta">
+
+      <a href="https://github.com/" target="_blank" class="btn-primary">
+        GitHub
+      </a>
+
+      <a href="https://linkedin.com/" target="_blank" class="btn-outline">
+        LinkedIn
+      </a>
+
+    </div>
+
+    <div class="hero-tags">
+      <div class="htag">LINUX</div>
+      <div class="htag">DOCKER</div>
+      <div class="htag">AWS</div>
+      <div class="htag">PYTHON</div>
+      <div class="htag">DEVOPS</div>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section" id="skills">
+
+  <div class="section-inner">
+
+    <div class="section-label">
+      EXPERTISE
+    </div>
+
+    <h2 class="section-title">
+      Core Technical Skills
+    </h2>
+
+    <p class="section-sub">
+      Hands-on experience with cloud technologies, Linux systems, scripting, monitoring tools, and DevOps workflows.
+    </p>
+
+    <div class="expertise-grid">
+
+      <div class="expertise-card">
+        <div class="exp-icon">🐳</div>
+        <div class="exp-title">Docker</div>
+        <div class="exp-desc">
+          Containerization and deployment of applications using Docker and DevOps workflows.
+        </div>
+      </div>
+
+      <div class="expertise-card">
+        <div class="exp-icon">🐧</div>
+        <div class="exp-title">Linux</div>
+        <div class="exp-desc">
+          Linux server management, shell scripting, automation, and troubleshooting.
+        </div>
+      </div>
+
+      <div class="expertise-card">
+        <div class="exp-icon">☁️</div>
+        <div class="exp-title">Cloud & AWS</div>
+        <div class="exp-desc">
+          Learning AWS cloud infrastructure and scalable deployment practices.
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<footer class="footer" id="contact">
+
+  <h2>
+    Let's Build Something Great
+  </h2>
+
+  <p>
+    Open for DevOps, Cloud, Linux, and Infrastructure opportunities.
+  </p>
+
+  <a href="mailto:yourmail@gmail.com" class="btn-primary">
+    Contact Me
+  </a>
+
+</footer>
+
+</body>
+</html>
